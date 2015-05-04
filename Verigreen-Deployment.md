@@ -19,7 +19,7 @@ mvn clean install
  Alternatively for a pure git environment - configure the pre-receive hook of the bare repo.
 9. The git hook jars must also be copied to stash server and to be given stash owner/group ownership + execute bit should be on.
 
-on the stash machine, create a caller script file which will run the hook jar when a new commit is being pushed to the protected repository.
+ On the stash machine, create a caller script file which will run the hook jar when a new commit is being pushed to the protected repository.
  a. Configure the External Pre-Receive Hook plugin on the required repo to protect (or the pre-receive hook) to call the caller script file. 
 For example: /DATA/stash/hooks/verigreen/agm.sh
 
