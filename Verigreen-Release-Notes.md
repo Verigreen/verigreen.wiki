@@ -17,8 +17,10 @@ New feature and defects requested by various customers.
   - Mouse hovering over a nested job is showing a tooltip  box with the number of child jobs in it.
 - Merge information added to notification email - in case of MERGE_FAILED, a notification will include: Failed Reason: Conflict between  commits (a) and (b) (internal customer request).
 - Adding license agreement as preparations to Open Source.
+
 ## Change Requests
 - UI refresh sub-table - now, auto refresh is refreshing only sub-table (instead of the entire page)
+
 ## Bug Fixes
 - Defect 695 - Major defect - Temp branches are not deleted on success (in case of retries) - Detected by internal customer request
 - Defect 711 - EG starts although remote branch is missing - Detected by internal customer request
@@ -35,10 +37,13 @@ Critical defect was solved and already was patched to version 1.4.1 that got out
 
 ## New Features
 - N/A
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - Critical Defect 707 - temp branch (A+B) is not merged to master
+
 ## For Internal Use and OS
 System tests are now working. Explanations on how to run the tests, configure the tests, can be found in the [ST](https://github.com/Verigreen/verigreen/wiki/Verigreen-SystemTests) page.
 
@@ -64,10 +69,13 @@ version can be found here (internal availability only)
 
 # V1.4.1
 ### Release Date: February 10 2015
-## New Features
+
+## New Features    
 - N/A
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - Critical Defect 707 - temp branch (A+B) is not merged to master
 
@@ -75,12 +83,14 @@ version can be found here (internal availability only)
 
 # V1.4.0
 ### Release Date: January 31 2015
+
 ## New Features
 - Checking if the Git repository (from config.properties) exist - sending email notification incase there is an issue with the path to the Git repository (internal customer request).
 - Change Requests
 - Build  URL link - Open by default in a new tab (internal customer request)
 - Email Notification - more detailed and clear (internal customer request)
 - PASS Status color changed to Black instead of Green (temporary status) (internal customer request)
+
 ## Bug Fixes
 - Performance issues - combine rest call from UI to collector.
 - Defect 682 - critical defect - push failed in case permitted user push while there is a job running.
@@ -91,6 +101,7 @@ version can be found here (internal availability only)
 
 # V1.3.0
 ### Release Date: December 31 2014
+
 ## New Features
 - Collector can be deployed over application server (internal customer request)
 - Collector address can be controlled from hook.properties by using EG_HOOK environment variable.
@@ -104,8 +115,10 @@ version can be found here (internal availability only)
 - Now you can send more parameters to your Jenkins job (internal customer request)
   can be sent as multiple parameters or one Json parameters.
 - Easier deployment process
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - Defect 694 - Critical defect - Collector is not starting due to missing version
 - Defect 680 - JB end time is not displaying
@@ -116,11 +129,13 @@ version can be found here (internal availability only)
 # V1.2.2
 ### Release Date: December 17 2014
 A patch for version 1.2.1
+
 ## Bug Fixes
 - Defect 694 - Critical defect - Collector is not starting due to missing version
 
 # V1.2.1
-Release Date: November 30th 2014
+### Release Date: November 30th 2014
+
 ## New Features
 - New cool 'look and feel' for JB UI include the following features:Full retry mode - user has the option now to retry a failed commit build from JB UI (need to be enabled from config.properties)
 - Adding version number in the right corner 
@@ -136,14 +151,17 @@ Release Date: November 30th 2014
   Successful push will be made without triggering Jenkins job (in the assumption that there are no merge conflicts).
 - New tool for creating password to power users (allowing force push), can be download here.
   To run the tool use the command 'java -jar hashing-password.jar <password>'
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - Defect 683 - retry_button_enabled
 - Defect 689 - Watchdir - wrong path to config file 
 
 # V1.1.2
 ### Release Date: November 18 2014
+
 ## New Features
 - Forcing Push - enable power users to push failed commit.  
   Explanations:  
@@ -154,13 +172,16 @@ Release Date: November 30th 2014
   Successful push will be made without triggering Jenkins job (in the assumption that there are no conflicts).  
   New tool for creating password to power users.  
   To run the tool use the command 'java -jar hashing-password.jar <password>' 
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - Defect 684 - Success statuses get changed after collector restart 
 
 # V1.1.1
 ### Release Date: November 16 2014
+
 ## New Features
 - Forcing Push - enable power users to push failed commit.  
   Explanations:  
@@ -171,27 +192,33 @@ Release Date: November 30th 2014
   Successful push will be made without triggering Jenkins job (in the assumption that there are no conflicts).  
   New tool for creating password to power users.  
   To run the tool use the command 'java -jar hashing-password.jar <password>' 
+
 ## Change Requests
 - N/A
+
 ## Bug Fixes
 - N/A
 
 # V1.0.1
 ### Release Date: November 2 2014
+
 ## New Features
 - Supporting versions.
 - Project changed to Evergreen instead of preflight.
 - Shorten commit id to 7 digit + user name.
 - Logs will be prompted by changes in config.properties.
 - Supporting port changes in startup.
+
 ## Change Requests
 - Combine Cache Cleaner and Branch Cleaner to work simultaneously.
+
 ## Bug Fixes
 - Defect 667 - JB GUI not showing committer ID
 - Supporting user with 3 names.
 
 # V(not supporting versions yet)
 ### Release Date: September 9 2014
+
 ## New Features
 - Extending Jgit to support Retrieve Branches List in mode All (local and remote).
 - Reload Params to config.properties in runtime (JobName, ProtectedBranch, PermittedUsers).
@@ -199,15 +226,18 @@ Release Date: November 30th 2014
   - GIT_FAILURE
   - TRIGGER_FAILED
   - TIMEOUT
+
 ## Change Requests
 - Adding Automation Tests for the new features.
 -Email Sender - status emails are being sent from evergreen@hp.com instead of johnny.bravo@preflight.com
+
 ## Bug Fixes
 - Defect 664 - cache cleaner job stopped working
 - Defect 663 - the collector is not getting the retry values from properties file - causing failure after 0 retries.
 
 # V(not supporting versions yet)
 ### Release Date: August 4 2014
+
 ## New Features
 - Moving system params to properties files, including:
 - JGitOperator configuration
@@ -220,17 +250,22 @@ Release Date: November 30th 2014
   - default_count - The number of retries in case of timeout from Jenkins
   - initial_sleep_millis - Until next retry
   - max_sleep_time
+
 ## Change Requests
 - Removing lt-pcqs SM
 - Minimizing lt-pcqc for only relevant code 
+
 ## Bug Fixes
 - Too many log lines in the reject message to the user.
 
 # V(not supporting versions yet)22.07.14
 ### Release Date: July 22 2014
+
 ## New Features
+
 ## Change Requests
 - Adding evergreen@hp.com address mail to auto commit merge by collector
+
 ## Bug Fixes
 - Author name isn't displayed correctly when EG is merging
 
