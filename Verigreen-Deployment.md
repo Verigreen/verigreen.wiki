@@ -54,12 +54,12 @@ jenkins.timeoutInSeconds=5400
 
 ### Git Configuration
 git.repsoritoryLocation=/DATA/git_repo/lt-pcqc-preflight/.git # this is used by EG for merges and remote repositories updates.
-# comma separated protected branches
 git.protectedBranches=refs/heads/master
 git.permittedUsers=eli.dagan1@hp.com #this can be a none existing email so no one is allowed to workaround EG
 to send additional parameters to Jenkins, please follow JenkinsParamsDoc and set the relevant parameters in the config.properties according to the doc:
-###Jenkins Additional Parameters
-jenkinsparam.mode=params
+
+### Jenkins Additional Parameters
+jenkinsparam.mode=params 
 jenkinsparam.longid=false
 jenkinsparam.parent=false
 jenkinsparam.protected=false
@@ -67,7 +67,7 @@ jenkinsparam.commitid=false
 jenkinsparam.committer=false
 
 
-#Collector Deployment with no application server (this will be removed once we'll have executable war file)
+#Collector Deployment with no application server
 
 if running collector on a different machine from which we build the hooks jar, do No 1 and 2 as well. if not, start from No 4.
 
@@ -82,7 +82,8 @@ keytool -importcert -storepass changeit -keystore $JAVA_HOME/jre/lib/security/ca
 5. Copy config.properties to EG_HOME path
 6. Verify/update collector parameters in file config.properties
 Example:
-# Jenkins configuration
+
+### Jenkins configuration
 jenkins.url=https://mydtbld0048.isr.hp.com:8888/jenkins
 jenkins.user=qcbuilder
 jenkins.password=24e060e10038f66f5026b1e7151401f1
@@ -90,14 +91,14 @@ jenkins.jobName=LAB-12-50-PreFlight-Components
 jenkins.branchParamName=GIT_BUILD_BRANCH
 jenkins.timeoutInSeconds=5400
 
-# Git Configuration
+### Git Configuration
 git.repsoritoryLocation=/DATA/git_repo/lt-pcqc-preflight/.git
-# comma separated protected branches
 git.protectedBranches=refs/heads/master
-git.permittedUsers=eli.dagan1@hp.com #this can be a none existing email so no one is allowed to workaround EG
- to send additional params to Jenkins, please follow JenkinsParamsDoc and set the relevant params in the config.properties according to the doc:
+git.permittedUsers=eli.dagan1@hp.com  
+
+to send additional params to Jenkins, please follow JenkinsParamsDoc and set the relevant params in the config.properties according to the doc:
  
-#Jenkins Additional Parameters
+### Jenkins Additional Parameters
 jenkinsparam.mode=params
 jenkinsparam.longid=false
 jenkinsparam.parent=false
@@ -108,7 +109,7 @@ jenkinsparam.committer=false
 7. By default - collector will start in port 8085 - for different port use -Djetty.port=xxxx in the run command (mvn jetty:run -Djetty.port=xxxx).
 
 
-8. Change into the evergreen-collector-webapp folder and run
+8. Change into the verigreen-collector-webapp folder and run
 ./collector_start.sh
 
 ---Verification---
