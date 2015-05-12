@@ -7,14 +7,14 @@ As a developer submits his code upstream, it usually triggers on some sort of CI
 
 The problem lies within this flow order itself - it happens only after the code has been submitted to the integration branch.
 This means that most if not all verification processes take place after the changes made it to the target branch. Once failed, it halts the development flow and vibrates to the rest of the developers is the team, as they all pulling each other's code from the same integration branch. This eventually can cause a big disruption and a big waste of time and effort for all. It also causes a lot of pressure on the developers responsible for breaking the code, as they are very much aware of the fact that the rest of the team may be waiting for their fix to be merged in as soon as possible. this is how it is usually looks, it terms of a changes flow:
-![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Verigreen_Problem_Space_General.png "Gated Check-in Problem Space")
+![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Workflows/Verigreen_Problem_Space_General.png "Gated Check-in Problem Space")
 
 # The Solution
 Verigreen simply changes the order of things in the CI/CD process : when a developer submits code targeted to one of your important branches (release ,hotfixes, etc.), Verigreen makes sure it will not arrive there before going through a verification process, as defined by the team. It is only then, after the verification process has been successfully completed, the changes will arrive to their destination by Verigreen, although the developer's name is preserved, of course, and will show up as the one who made the change.
  
 In case of a failure in the verification process, whether it a real code break, a network issue, or any other problem which may have caused the verification process to fail (or not work at all for that matter), the code will not go to the integration branch and will have to be fixed or the job to be re-run and succeed first, in case it was a random/sporadic failure of some kind.
 This is how it looks like when Verigreen comes in:
-![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Verigreen_Solution.png "Verigreen Solution")
+![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Workflows/Verigreen_Solution.png "Verigreen Solution")
 
 # Verigreen Basic Flow
 When the Verigreen project was initiated the following mindset, defined right from the start dictated how Verigreen would be designed:
@@ -37,4 +37,4 @@ When a developer pushes code to a repository in which Verigreen was enabled on, 
 9. The system is ready for the next change to arrive  
 
 The very basic and high level flow, for one protected branch and one commit, at a given moment, should look something like this:
-![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Verigreen%20-%20Basic%20Flow.png "Verigreen Basic Flow")
+![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Workflows/Verigreen%20-%20Basic%20Flow.png "Verigreen Basic Flow")
