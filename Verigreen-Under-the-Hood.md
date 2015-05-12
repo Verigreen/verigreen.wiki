@@ -4,7 +4,7 @@ This section is divided into 2 parts, as reflected in Verigreen's general archit
 
 # Verigreen Hook
 This is the front door to what Verigreen is all about. The Verigreen flow, in the perspective of the hook, works like this:
-![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Verigreen%20-%20Hook%20Flow.png "Verigreen Hook Flow")
+![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Workflows/Verigreen%20-%20Hook%20Flow.png "Verigreen Hook Flow")
 The hook flow is pretty straight forward and basically does the following:  
 1. Receives a vector or parameters as part of the git protocol for code push to a remote server  
 2. Checking the validity of parameters  
@@ -48,7 +48,7 @@ Verigreen creates an entity we call Commit Item - will refer to it as CI. A CI i
 
 At the beginning, CI status = 1 (NOT_STARTED). 
 Here is the first basic flow which takes place once a commit is entering the Verigreen system:  
-![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Verigreen%20-%20Not_Started_Flow.png "Verigreen Not_Started Flow")  
+![alt text](https://github.com/Verigreen/verigreen-docs/blob/master/Workflows/Verigreen%20-%20Not_Started_Flow.png "Verigreen Not_Started Flow")  
 The scheduler is constantly checking for a CI with an undone state. Once it finds one, it passes it to the decision maker object which decides what is the next phase the CI should be moving to.  
 The next flow describes what will happen inside the decision maker object.
 ### TBD 
