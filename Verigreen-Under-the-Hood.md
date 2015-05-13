@@ -12,7 +12,7 @@ The hook flow is pretty straight forward and basically does the following:
 4. Starts Verigreen processing or rejects the commit per Verigreen queries  
 All queries of Verigreen service and how it is being handled are shown in the next section
 
-# Verireen Service (a.k.a. "Collector")
+# Verigeen Service (a.k.a. "Collector")
 Verigreen is a clever state machine. We move from state to state based on decisions taken during the verification process. The decisions, in turn, are being decided according to the results of the actions we do in each state.
 In case of a failure we do one thing, and in case of a success we do something else. In addition, we have some constrains on this system made up of permission categories, network latency and such.  
 ## States
