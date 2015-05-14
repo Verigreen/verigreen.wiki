@@ -1,7 +1,18 @@
 # V2.0.0
-### Release Date: TBD
+### Release Date: May 14 2015
 This is the first release that is open source.  
 In this release we put our efforts to rebranding the project from Evergreen to Verigreen.
+
+## Change Requests
+* Enabling right click in the UI
+* Adding (temporarily) jenkins-client project as a submodule.
+
+
+
+## Bug Fixes 
+###(Numbers are for internal use)
+* Defect 724 - 2 emails are sent for one commit
+* Defect 715 - Duplication "CANCEL" line in history
 
 >#All releases before 2.0 are internal releases
 
