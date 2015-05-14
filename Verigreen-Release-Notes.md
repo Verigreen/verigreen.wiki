@@ -11,7 +11,7 @@ In this release we put our efforts to rebranding the project from Evergreen to V
 
 ## Bug Fixes 
 ###(Numbers are for internal use)
-* Defect 724 - 2 emails are sent for one commit
+* Defect 724 - Two emails are sent for one commit
 * Defect 715 - Duplication "CANCEL" line in history
 
 >#All releases before 2.0 are internal releases
