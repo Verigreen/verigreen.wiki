@@ -1,5 +1,4 @@
-# Welcome to the verigreen wiki!
-
+# Welcome to the verigreen FAQ page  
 This page will try to answer frequently asked questions that we usually get from developers and DevOps teams implementing Verigreen.
 
 ## Q: What is Verigreen?
