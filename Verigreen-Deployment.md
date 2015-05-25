@@ -6,7 +6,7 @@ Maven <b>3.0.4</b> or higher in your PATH.
 ## Verigreen Build
 1. Clone Verigreen [repository](https://github.com/Verigreen/verigreen.git), as such 
 ```
-git clone https://github.com/Verigreen/verigreen.git`.
+git clone https://github.com/Verigreen/verigreen.git
 ```
 2. Set the `JAVA_HOME` environment variable to your Java path.
 3. Set the `VG_HOOK` environment variable to path
