@@ -4,7 +4,7 @@ Maven <b>3.0.4</b> or higher in your PATH.
 1.7.21 <= JDK version < 1.7.51 .seems like there is an issue with JDK version <b>1.7.51</b> and up so better choose a lower version. we will solve it soon hopefully.
 
 ## Verigreen Build
-1. Clone Verigreen repository https://github.com/Verigreen/verigreen.git (or git@github.com:Verigreen/verigreen.git)
+1. Clone Verigreen [repository](https://github.com/Verigreen/verigreen.git), as such `git clone https://github.com/Verigreen/verigreen.git`.
 2. Set the `JAVA_HOME` environment variable to your Java path.
 3. Set the `VG_HOOK` environment variable to path
 4. Copy `hook.properties` file to `VG_HOOK` path and edit the collector address including port.
