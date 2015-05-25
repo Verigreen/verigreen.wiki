@@ -1,23 +1,74 @@
-## prerequisites:
+## Prerequisites:
 Maven <b>3.0.4</b> or higher in your PATH.
  
 1.7.21 <= JDK version < 1.7.51 .seems like there is an issue with JDK version <b>1.7.51</b> and up so better choose a lower version. we will solve it soon hopefully.
 
-# Verigreen Hook Deployment
+## Verigreen Build
 1. Clone Verigreen repository https://github.com/Verigreen/verigreen.git (or git@github.com:Verigreen/verigreen.git)
-2. Set the JAVA_HOME environment variable to your Java path.
-3. Set the VG_HOOK environment variable to path
-4. Copy hook.properties file to VG_HOOK path and edit the collector address including port.
-5. Set the settings.xml (within the repository at install/.m2) as the user's .m2 folder under the home folder (copy to local mvn folder)
-Alternatively, run maven with the correct settings.xml from the command line:
-mvn clean install -s < path to settings.xml>.
-6. Change into the Verigreen repository root and run:
+2. Set the `JAVA_HOME` environment variable to your Java path.
+3. Set the `VG_HOOK` environment variable to path
+4. Copy `hook.properties` file to `VG_HOOK` path and edit the collector address including port.
+5. If needed, copy and configure a `settings.xml` under the user's `.m2` folder under the home folder (copy to local mvn folder). Here is a sample `settings.xml`:
+```
+<settings>
+  <activeProfiles>
+    <!--make the profile active all the time -->
+    <activeProfile>securecentral</activeProfile>
+  </activeProfiles>
+  <profiles>
+    <profile>
+      <id>securecentral</id>
+      <!--Override the repository (and pluginRepository) "central" from the
+         Maven Super POM -->
+      <repositories>
+        <repository>
+          <id>central</id>
+          <url>https://repo1.maven.org/maven2</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>central</id>
+          <url>https://repo1.maven.org/maven2</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  <proxies>
+           <proxy>
+            <active>true</active>
+            <protocol>http</protocol>
+            <host>your-proxy.yourcompany.com</host>
+            <port>yourport</port>
+            <nonProxyHosts>127.0.0.1|localhost</nonProxyHosts>
+           </proxy>
+        </proxies>
+</settings>
+```
+6. Build the entire project from the Verigreen root directory:
+```
+# if using a settings.xml file
+mvn clean install -s $HOME/.m2/settigs.xml
+```
+or
+```
+# no settings.xml file
+```
 mvn clean install
-7. Create a folder to hold the hook's jars and run the shell script copyHook.sh
+```
+
+## Verigreen Deployment
+1. Create a folder to hold the hook's jars and run the shell script copyHook.sh
 ./copyHook.sh <path to the folder created above>
-8. Log into the Stash server and activate the External Pre-Receive Hook plugin.
+2. Log into the Stash server and activate the External Pre-Receive Hook plugin.
  Alternatively for a pure git environment - configure the pre-receive hook of the bare repo.
-9. The git hook jars must also be copied to stash server and to be given stash owner/group ownership + execute bit should be on.
+3. The git hook jars must also be copied to stash server and to be given stash owner/group ownership + execute bit should be on.
 
 On the stash machine, create a caller script file which will run the hook jar when a new commit is being pushed to the protected repository.   
 1. Configure the External Pre-Receive Hook plugin on the required repo to protect (or the pre-receive hook) to call the caller script file. 
