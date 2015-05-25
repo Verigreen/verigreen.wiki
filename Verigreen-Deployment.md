@@ -62,7 +62,6 @@ mvn clean install -s $HOME/.m2/settigs.xml
 or
 ```
 # no settings.xml file
-```
 mvn clean install
 ```
 
