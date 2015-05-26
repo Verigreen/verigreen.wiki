@@ -9,7 +9,6 @@ Maven <b>3.0.4</b> or higher in your PATH.
 git clone https://github.com/Verigreen/verigreen.git
 ```
 - Set the `JAVA_HOME` environment variable to your Java path.
-- Copy `hook.properties` file to `VG_HOOK` path and edit the collector address including port.
 - If needed, copy and configure a `settings.xml` under the user's `.m2` folder under the home folder (copy to local mvn folder). Here is a sample `settings.xml`:
 ```
 <settings>
