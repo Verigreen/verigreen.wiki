@@ -85,6 +85,7 @@ echo $LINE > /tmp/xxx.log`
 java -jar /DATA/stash/hooks/verigreen/xxx/git-hook.jar  $LINE
 ```
 > **Important:** Make sure that the `VG_HOOK` is pointing to the complete `hook.properties` file path in your Stash server.
+
 - Configure the External Pre-Receive Hook plugin on the required repo to protect (or the pre-receive hook) to call the caller script file. For example: `/DATA/stash/hooks/verigreen/agm.sh`
 - Pass an argument to the hook. This parameter is an arbitrary one for the script but it better be the repository name, to make sense. For Example: `my-cool-repo,another-repo,..` and so on.
 
