@@ -1,3 +1,25 @@
+# V2.5.0 - WIP
+### Release Date: TBD
+In this release, we changed the performance for High-Pace users.   
+Reducing the calls to Jenkins by 80%, the collector is now working faster and smoother.   
+We implemented the Observer Design Pattern. Now, every running process is an observer and it is no longer request an update on it's running job, but rather wait for being notified.   
+We also have a new LOGO!
+
+## Change Requests
+* Retrieving Jenkins job when the server starts instead of every time when triggering a build.
+* Adding support for retrieving job when changing Job name in the config.properties in run-time.
+* Removing waitForResult() for every running process. Running processes was changed to observer objects and they are being notified when there is a change in the job status.
+* Improved UI (looks & feel)
+* Notification Emails - Change signature.
+
+## Bug Fixes 
+* [Issue 28](https://github.com/Verigreen/verigreen/issues/28) - Processes are getting restarted after PASSED status
+* [Issue 29](https://github.com/Verigreen/verigreen/issues/29) - Receiving Jenkins URL is taken a long time when having few commits running in parallel
+* [Issue 30](https://github.com/Verigreen/verigreen/issues/30) - End time is not set after GIT_FAILURE status causing all new processes to stuck in NOT_STARTED
+* [Issue 32](https://github.com/Verigreen/verigreen/issues/32) - Failed commit is not saved in history after it's set to PBC
+* [Issue 45](https://github.com/Verigreen/verigreen/issues/45) - Part of the table border is missing
+
+##########################################################################################
 # V2.0.0
 ### Release Date: May 14 2015
 This is the first release that is open source.  
@@ -279,4 +301,3 @@ A patch for version 1.2.1
 
 ## Bug Fixes
 - Author name isn't displayed correctly when EG is merging
-
