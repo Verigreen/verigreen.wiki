@@ -11,6 +11,7 @@ We also have a new LOGO!
 * Removing waitForResult() for every running process. Running processes was changed to observer objects and they are being notified when there is a change in the job status.
 * Improved UI (looks & feel)
 * Notification Emails - Change signature.
+* New LOGO.
 
 ## Bug Fixes 
 * [Issue 28](https://github.com/Verigreen/verigreen/issues/28) - Processes are getting restarted after PASSED status
