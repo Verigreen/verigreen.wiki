@@ -1,5 +1,5 @@
-# V2.5.0 - WIP
-### Release Date: TBD
+# V2.5.0
+### Release Date: September 24 2015
 In this release, we changed the performance for High-Pace users.   
 Reducing the calls to Jenkins by 80%, the collector is now working faster and smoother.   
 We implemented the Observer Design Pattern. Now, every running process is an observer and it is no longer request an update on it's running job, but rather wait for being notified.   
