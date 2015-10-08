@@ -12,6 +12,7 @@ This release is a fix for release 2.5.0, including some modification to the coll
 * Script fix - for creating a war file for the release.
 
 ##########################################################################################
+
 # V2.5.0
 ### Release Date: September 24 2015
 In this release, we changed the performance for High-Pace users.   
