@@ -1,3 +1,17 @@
+# V2.5.2
+### Release Date: October 07 2015
+This release is a fix for release 2.5.0, including some modification to the collector algorithm.
+
+## Change Requests
+* Algorithm change - only in FAILED status will restart the children of the process. By definition - the statuses: GIT_FAILURE, TRIGGER_FAILED and TIME_OUT will not restart the children processes.
+* Optimization for cancelation process - each cancel request is being written to a list and automatic process is sending cancel request for each request.
+* Email notification is being sent in case of a bad repo location.
+
+## Bug Fixes 
+* Critical defect - UI is not loaded correctly due to an [issue](https://github.com/dwmkerr/angular-modal-service/issues/113) in angular-modal-service. Dependency was removed, a new model window was created.
+* Script fix - for creating a war file for the release.
+
+##########################################################################################
 # V2.5.0
 ### Release Date: September 24 2015
 In this release, we changed the performance for High-Pace users.   
