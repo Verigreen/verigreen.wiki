@@ -1,6 +1,7 @@
 # V2.5.2
 ### Release Date: October 07 2015
-This release is a fix for release 2.5.0, including some modification to the collector algorithm.
+This release is a fix for release 2.5.0, including some modification to the collector algorithm.  
+Please upgrade according to these [[upgrade instructions| https://github.com/Verigreen/verigreen/wiki/Verigreen-Upgrade-Instructions]]
 
 ## Change Requests
 * Algorithm change - only in FAILED status will restart the children of the process. By definition - the statuses: GIT_FAILURE, TRIGGER_FAILED and TIME_OUT will not restart the children processes.
