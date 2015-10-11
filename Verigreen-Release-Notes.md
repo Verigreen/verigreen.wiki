@@ -6,6 +6,9 @@ This release is a fix for release 2.5.0, including some modification to the coll
 * Algorithm change - only in FAILED status will restart the children of the process. By definition - the statuses: GIT_FAILURE, TRIGGER_FAILED and TIME_OUT will not restart the children processes.
 * Optimization for cancelation process - each cancel request is being written to a list and automatic process is sending cancel request for each request.
 * Email notification is being sent in case of a bad repo location.
+* Adding 2 new fields to config.properties (a must):
+ * timeout.counter - the number of times a collector will try to get an answer from Jenkins before triggering a new build
+ * job.retry.counter - how many times to retrigger a job before setting the status to TRIGGER_FAILED. 
 
 ## Bug Fixes 
 * Critical defect - UI is not loaded correctly due to an [issue](https://github.com/dwmkerr/angular-modal-service/issues/113) in angular-modal-service. Dependency was removed, a new model window was created.
