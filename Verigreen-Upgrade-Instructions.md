@@ -1,6 +1,6 @@
 # Upgrade Instructions
 ## Version 2.5.2
-Please follow below steps to upgrade Verigreen from version 2.0.1 tp 2.5.2  
+Please follow below steps to upgrade Verigreen from version 2.0.1 to 2.5.2  
 
 ###On the Git server:  
 1.	Download the new hook files: [[Verigreen 2.5.2 Hook tar.gz|https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.2/verigreen-git-hook.tar.gz]]
