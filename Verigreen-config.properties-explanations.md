@@ -1,5 +1,7 @@
 ## Jenkins configuration
-- **`jenkins.url`** - Endpoint where Verigreen will find the Jenkins master. Format: `http[s]://<domain>:<port>/<path>`
+- **`jenkins.url`** - Endpoint where Verigreen will find the Jenkins master.  
+This need be the same value as the *Jenkins URL* parameter in Jenkins (Manage Jenkins > Configure System).  
+Format: `http[s]://<domain>:<port>/<path>`
 - **`jenkins.user`** - enter the username of the user that Verigreen will use for authentication when triggering jobs/verifications.
 - **`jenkins.password`** - enter the password of the user that Verigreen will use for authentication when triggering jobs/verifications.  
 - **`jenkins.jobName`** - enter the name of the job that you want to trigger for running verifications on your project's code. For instance, if you have a continous integration pipeline setup with Jenkins, you may trigger a job that runs your test suite.
