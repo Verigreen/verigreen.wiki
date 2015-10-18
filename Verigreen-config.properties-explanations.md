@@ -1,46 +1,59 @@
 ## Jenkins configuration
 - **`jenkins.url`** - Endpoint where Verigreen will find the Jenkins master.  
 This need be the same value as the *Jenkins URL* parameter in Jenkins (Manage Jenkins > Configure System).  
-Format: `http[s]://<domain>:<port>/<path>`
-- **`jenkins.user`** - enter the username of the user that Verigreen will use for authentication when triggering jobs/verifications.
-- **`jenkins.password`** - enter the password of the user that Verigreen will use for authentication when triggering jobs/verifications.  
-- **`jenkins.jobName`** - enter the name of the job that you want to trigger for running verifications on your project's code. For instance, if you have a continous integration pipeline setup with Jenkins, you may trigger a job that runs your test suite.
-- **`jenkins.branchParamName`** - The name of the param in the Jenkins job that will hold the temporary branch – VG is sending to Jenkins temp branch to run the build process on it.
-- **`jenkins.timeoutInSeconds`** - How much time to wait for a build before setting TIME_OUT status.
+Format: `http[s]://<domain>:<port>/<path>`  
+- **`jenkins.user`** - The username of the user that Verigreen will use for authentication when triggering jobs/verifications.  
+- **`jenkins.password`** - The password or token of the user that Verigreen will use for authentication when triggering jobs/verifications. Using a token instead of cleartext password is highly recommended.   
+- **`jenkins.jobName`** - The name of the job that you want to trigger for running verifications on your project's code. For instance, if a Continuous Integration pipeline setup with Jenkins is in place, you may trigger a job that runs the A full or partial CI with the required build and test suites.  
+- **`jenkins.branchParamName`** - The name of the string parameter configured within the verification Jenkins job. This parameter holds the temporary branch Verigreen creates. The Verification job will run on this temporary branch.  
+- **`jenkins.timeoutInSeconds`** - Number of seconds to wait before the system sets the status of a build as TIME_OUT.   
 
 ## Git Configuration
-- **`git.repositoryLocation`**: enter the *complete* path to the local git repository that Verigreen will use to perform actions on your project's code, such as creating temporary branches that will verify code integration.
-- **`git.protectedBranches`**: a comma-separated list containing the names of the branches in your remote git repository that you would like to protect/verify.
-- **`git.permittedUsers`**: users that are allowed to bypass Verigreen.
+- **`git.repositoryLocation`**: The *full* path to the local git repository that Verigreen will use to perform actions on your project's code, such as creating temporary branches that will verify code integration. The path **must** include the ***.git*** folder as well.  
+- **`git.protectedBranches`**: A comma-separated list containing the names of the branches in your remote git repository that you would like to protect/verify.  
+Branches need be specified with their *refs/heads* prefix.  
+For example: `refs/heads/master,refs/heads/verigreen`  
+- **`git.permittedUsers`**: A comma seperated list of emails that are allowed to bypass Verigreen. The specified email address *must* be specified as the committer email field value in *git*.   
 
 ## JGitOperator configuration
-- **`commited.by.collector`**: the name of the `JGitOperator` configuration.
-- **`email.address`**: the email of the `JGitOperator` configuration.
+- **`commited.by.collector`**: The name to set for Verigreen user.name commits. A git configuration parameter.  
+- **`email.address`**: The email to set as Verigreen's user.email commits. A git configuration parameter.  
 
 ## Mail configuration
-- **`mail.server`**: endpoint for the mail server (e.g. smtp.domain.com).
+- **`mail.server`**: The SMTP mail server name to send emails with (e.g. smtp.domain.com).  
+Verigreen does not support SMTP authentication at this time.   
 
 ## CacheCleanerJob and BranchCleanerJob configuration
-- **`daysThreashold`** - CacheCleanerJob/BranchCleanerJob[Sonino, Barak]  success process ending with the deletion of the temp branch, if the process failed then the temp branch is kept on the WR and on stash until the threshold reached.
+- **`daysThreashold`** - CacheCleanerJob/BranchCleanerJob[Sonino, Barak]  The number of days to keep the commit history.  Any temporary branches for unsuccessful commits will also be deleted once this value is reached.
+Note: A successful process ends with the deletion of the temp branch
 
 ## JobScheduler configuration
-- **`repeatHourlyForever`** - JobScheduler, How many hours will pass before checking the threshold again, for example if threshold=3 and RHF=5, then every 5 hours the delete temp branches job will run and will check from that point 3 days before – everything that is older than 3 days will be deleted.
-- **`repeatSecondlyForever`** - JobScheduler, The number of seconds that the application is checking if there is an undone item in the commit item list (processes that need to be handle)
+- **`repeatHourlyForever`** - JobScheduler - How many hours will pass before checking the (above) threshold again, for example if threshold=3 and RHF=5, then every 5 hours the delete temp branches job will run and will check from that point 3 days before – everything that is older than 3 days will be deleted.
+- **`repeatSecondlyForever`** - JobScheduler - The number of seconds after which Verigreen wakes up to process any  undone items in the commit item list.  
+The recommended value for this parameter is **10**. Do not increase it unless there are over 15 commits being processed at the same time on a regular basis. Only increase this value if the *timeout.counter* is already very high (>10) but Verigreen still sets the Trigger_Failed status for commits items.
 
 ## Other Configurations 
-- **`collectors`** - collector name, the name that will be display on top of the UI – stands for the application / customer name.
-- **`collector.address`** - collector endpoint (rest),The FQDN / public IP for the collector address – we are using it for some private rest api and also in the notification email that is being sent, there is a link to the collector address and this link is created base on that field. 
-- **`hash.password`** - Related to the “Force Push” Mechanism – a FAILED process can be pushed by the decision of PM or devops lead. Meaning – there is a failed process that got failed due to a reason that is acceptable on the PM because this push is solving major issue  - so the PM can do a right click on the process ID and choose FORCE PUSH – this operation is protected by password. The password is stored as hash in the config.properties. To create the hash, we supply a jar that gets the password and return the hash.
-- **`full.push`** - Enabled / Disabled – By definition, only TIME_OUT, GIT_FAILURE and TRIGGER_FAILED are allowing retry button to be enabled. If the full.push field will be enabled then the retry button will be enabled also for FAILED statuses (due to unstable builds and so). 
+- **`collectors`** - The display name to show within the Verigreen UI web page. This is used to identify the application, project, repository or customer name.
+- **`collector.address`** - The collector endpoint (REST); The FQDN / public IP address of the collector address – This is used for the collector's REST API, and is also specified in the notification email the system sends for failed of successful verifications.  
+This is often the same value as need be manually specified within the *hook.properties* file.  
+ 
+- **`hash.password`** - Related to the “Force Push” feature, which allows pushing commits even if they failed the required verifications. An approval by DevOps or Project Manager is recommended for suing this feature.  
+Verigreen includes a jar that gets the password and return the hash. TODO: Add link!  
+- **`full.push`** - Enabled / Disabled – By definition, only TIME_OUT, GIT_FAILURE and TRIGGER_FAILED allow the Retry button to be used. If the *full.push* field is enabled then the Retry button will be enabled also for FAILED statuses. This may be needed if the verification job is unstable to due environment issues, for example.  
 
 ## Jenkins Additional Parameters
-- **`jenkinsparam.mode`** - Can be ‘param’ or ‘json’ – if part of the below fields are different from false then when VG is triggering Jenkins it will sent additional params. If the below field will be true then the name of the field (for example jenkinsparam.parent) will be sent to Jenkins as is, but if the field will be something else (for example jenkinsparam.parent=MyParent) then the Jenkins param that will be sent is that value (MyParent).
+- **`jenkinsparam.mode`** - allowd values are ‘param’ or ‘json’. If any part of the below fields are different from false then when VG is triggering Jenkins it will sent additional parameters. If the below field is true then the name of the field, for example *jenkinsparam.parent*, will be sent to Jenkins as is. However, if the field will be something else (for example jenkinsparam.parent=MyParent) then the Jenkins parameter that will be sent is the specified value, i.e *MyParent*.
 - **`jenkinsparam.longid`**
 - **`jenkinsparam.parent`**
 - **`jenkinsparam.protected`**
 - **`jenkinsparam.commitid`**
-- **`jenkinsparam.committer`**
+- **`jenkinsparam.committer`**  
+Note: branch names are passed with the *refs/heads* prefix.  
+
 
 ## Timeout counter for Jenkins trigger
-- **`timeout.counter`** - How many iterations will pass before re-triggering a build (in case build was not triggered yet).
-- **`job.retry.counter`** - How many re-trigger to do before setting a process to TRIGGER_FAILED status.
+- **`timeout.counter`** - The number of iterations after which Verigreen will stop trying to re-triggering a build (in case build was not triggered yet).  
+The recommended value for this parameter is **6**.
+Note: The total number of seconds before Verigreen will set the Trigger_Failed status for a commit build equals to: **`timeout.counter`** X **`repeatSecondlyForever`**. This is the number of seconds after which this status is set.  
+In case a long Quiet Period is set within the Jenkins job configuration, or Jenkins fails to respond within this interval (due to load, for example), please increase either of these parameters.
+- **`job.retry.counter`** - The number of Jenkins build re-trigger attempts to do before setting a process to TRIGGER_FAILED status.
