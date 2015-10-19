@@ -14,7 +14,7 @@ Note: If proxy configuration is needed, please update the /etc/default/docker fi
 1. Install git
     * We recommend configuring SSH keys for the required user, and add the public key to the git provider.  
 The git user Verigreen is utilizing must have Write permissions to the required repository.
-    * For HTTP(S) authentication, please see below.
+    * For HTTP(S) authentication, please see below, use use Git's [Credentials Helper](https://www.kernel.org/pub/software/scm/git/docs/v1.7.9/gitcredentials.html)
 1. Download the Verigreen docker image
 `docker pull verigreen/vg-collector`
 1. Create the folders to hold the required data. Three folders are needed:
