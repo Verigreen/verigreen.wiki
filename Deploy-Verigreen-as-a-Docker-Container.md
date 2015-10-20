@@ -5,8 +5,7 @@ The Verigreen release includes a [docker image](https://hub.docker.com/r/verigre
 ## Prerequisites  
 * Ubuntu 14.04 or higher OR CentOs/RHEL 6.5 or higher.  
 * Docker 1.8.x or higher  
-* Git version 1.8.5 or higher  
-* Internet access  
+* See the [Generic Prerequisites](https://github.com/Verigreen/verigreen/wiki/Verigreen-Prerequisites)
 
 ## Installation  
 1. Install Docker as per their [guide](https://docs.docker.com/installation/).  
