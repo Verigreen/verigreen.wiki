@@ -31,6 +31,12 @@ Note: A successful process ends with the deletion of the temp branch
 - **`repeatHourlyForever`** - JobScheduler - How many hours will pass before checking the (above) threshold again, for example if threshold=3 and RHF=5, then every 5 hours the delete temp branches job will run and will check from that point 3 days before – everything that is older than 3 days will be deleted.
 - **`repeatSecondlyForever`** - JobScheduler - The number of seconds after which Verigreen wakes up to process any  undone items in the commit item list.  
 The recommended value for this parameter is **10**. Do not increase it unless there are over 15 commits being processed at the same time on a regular basis. Only increase this value if the *timeout.counter* is already very high (>10) but Verigreen still sets the Trigger_Failed status for commits items.
+## Timeout counter for Jenkins trigger
+- **`timeout.counter`** - The number of iterations after which Verigreen will stop trying to re-triggering a build (in case build was not triggered yet).  
+The recommended value for this parameter is **6**.
+Note: The total number of seconds before Verigreen will set the Trigger_Failed status for a commit build equals to: **`timeout.counter`** X **`repeatSecondlyForever`**. This is the number of seconds after which this status is set.  
+In case a long Quiet Period is set within the Jenkins job configuration, or Jenkins fails to respond within this interval (due to load, for example), please increase either of these parameters.
+- **`job.retry.counter`** - The number of Jenkins build re-trigger attempts to do before setting a process to TRIGGER_FAILED status.  
 
 ## Other Configurations 
 - **`collectors`** - The display name to show within the Verigreen UI web page. This is used to identify the application, project, repository or customer name.
@@ -49,11 +55,3 @@ Verigreen includes a jar that gets the password and return the hash. TODO: Add l
 - **`jenkinsparam.commitid`**
 - **`jenkinsparam.committer`**  
 Note: branch names are passed with the *refs/heads* prefix.  
-
-
-## Timeout counter for Jenkins trigger
-- **`timeout.counter`** - The number of iterations after which Verigreen will stop trying to re-triggering a build (in case build was not triggered yet).  
-The recommended value for this parameter is **6**.
-Note: The total number of seconds before Verigreen will set the Trigger_Failed status for a commit build equals to: **`timeout.counter`** X **`repeatSecondlyForever`**. This is the number of seconds after which this status is set.  
-In case a long Quiet Period is set within the Jenkins job configuration, or Jenkins fails to respond within this interval (due to load, for example), please increase either of these parameters.
-- **`job.retry.counter`** - The number of Jenkins build re-trigger attempts to do before setting a process to TRIGGER_FAILED status.
