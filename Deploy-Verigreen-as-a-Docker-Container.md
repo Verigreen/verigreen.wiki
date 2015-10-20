@@ -9,13 +9,13 @@ The Verigreen release includes a [docker image](https://hub.docker.com/r/verigre
 * Internet access  
 
 ## Installation  
-1. Install Docker as per their [guide](https://docs.docker.com/installation/)  
+1. Install Docker as per their [guide](https://docs.docker.com/installation/).  
 Note: If proxy configuration is needed, please update the /etc/default/docker file (Ubuntu), and restart the docker service.  
-1. Install git  
+1. Install git.  
     * We recommend configuring SSH keys for the required user, and add the public key to the git provider.  
 The git user Verigreen is utilizing must have Write permissions to the required repository.  
     * For HTTP(S) authentication, please see below, use use Git's [Credentials Helper](https://www.kernel.org/pub/software/scm/git/docs/v1.7.9/gitcredentials.html)  
-1. Download the Verigreen docker image  
+1. Download the Verigreen docker image.  
 `docker pull verigreen/vg-collector`  
 1. Create the folders to hold the required data. Three folders are needed:  
 * The *config* folder, which holds the configuration files
