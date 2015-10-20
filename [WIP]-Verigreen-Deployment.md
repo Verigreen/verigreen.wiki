@@ -1,6 +1,6 @@
 # Verigreen Deployment  
 Verigreen is based on the synchronous Pre-Receive Git hook mechanism. Thus, any Git repository manager (or Git provider) that supports synchronous hooks can be configured to use Verigreen for verification. We have successfully deployed Verigreen on the following Git providers:
-* [Atlassian Bitbucket](https://www.atlassian.com/software/bitbucket) - We use the On Premise version
+* [Atlassian Bitbucket](https://www.atlassian.com/software/bitbucket) - The On Premise version is supported by Verigreen
 * [GitLab](https://about.gitlab.com/)
 * [Gitblit](http://gitblit.com/)  
 
@@ -8,5 +8,5 @@ Note that [GitHub](http://github.com), unfortunately, does not support synchrono
 
 There are several options to deploy Verigreean
 * Deploy Verigreen as a [Docker Container](https://github.com/Verigreen/verigreen/wiki/Deploy-Verigreen-as-a-Docker-Container).
-* Deploy the Verigreen WAR over a web server. We support Tomcat 7.
+* Deploy the Verigreen WAR over a web server. Tomcat 7 is supported by Verigreen.
 * Directly compile and run via Maven and Jetty. Please see [this](https://github.com/Verigreen/verigreen/wiki/Maven-Build-and-Deployment) Wiki page.  
