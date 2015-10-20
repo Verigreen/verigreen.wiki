@@ -1,3 +1,23 @@
+# V2.5.3
+### Release Date: October 20 2015
+This release we focused on adding the Queue Manager feature, some change requests, and a defect fixed.
+## New Features
+- Verigreen introduces: QUEUE MANAGER
+ - Limited the number of concurrent builds, which:
+    * Removing unnecessary stress from Jenkins.
+    * Save executors in Jenkins
+    * Not processing un-relevant commits in case of network pr​oblems, code freeze, etc.
+
+## Change Requests
+* Adding a relevant link to FAQ page to the email notification in case of an error.
+* Supporting Offline mode of FAQ page.
+* Externalize cachelodaer folder location to VG_HOME path.
+
+## Bug Fixes 
+* Fix for defect [#74](https://github.com/Verigreen/verigreen/issues/74) - Failed item with 'PBC' parent causing all children to change to NOT_STARTED.
+
+##########################################################################################
+
 # V2.5.2
 ### Release Date: October 07 2015
 This release is a fix for release 2.5.0, including some modification to the collector algorithm.  
