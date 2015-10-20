@@ -7,6 +7,6 @@ Verigreen is based on the synchronous Pre-Receive Git hook mechanism. Thus, any 
 Note that [GitHub](http://github.com), unfortunately, does not support synchronous hooks, and cannot be used with Verigreen. This is currently true for the [GitHub Enterprise](https://enterprise.github.com/home) solution as well.  
 
 There are several options to deploy Verigreean
-* Deploy Verigreen as a Docker Container.
+* Deploy Verigreen as a [Docker Container](https://github.com/Verigreen/verigreen/wiki/Deploy-Verigreen-as-a-Docker-Container).
 * Deploy the Verigreen WAR over a web server. We support Tomcat 7.
 * Directly compile and run via Maven and Jetty. Please see [this](https://github.com/Verigreen/verigreen/wiki/Maven-Build-and-Deployment) Wiki page.  
