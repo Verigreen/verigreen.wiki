@@ -24,7 +24,7 @@ For example, for a project named "MyProject" and a git repository named "MyRepo"
 1. Download the *config.properties* file:  
 `cd /opt/verigreen/MyProject/config`  
 `wget https://raw.githubusercontent.com/Verigreen/verigreen/master/verigreen-collector-webapp/resources/config.properties`  
-1. Configure the parameters within the *config.properties* file using [this guide]().  **TODO**
+1. Configure the parameters within the *config.properties* file using [this guide](https://github.com/Verigreen/verigreen/wiki/Verigreen-Collector-Required-Settings).  
 1. In the same folder, create a new file named run.yml, as follows:  
 `echo 'repository:' > run.yml`  
 `echo '# please provide the git remote repository url used in git clone (e.g. ssh://<user>@<domain>:<port>/path/to/repo.git)' > run.yml`  
