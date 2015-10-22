@@ -23,7 +23,7 @@ Please download the following files. The Installation section below targets Linu
 ## Installation  
 
 ### Hook Files  
-1. Extract the hook files from the tar. Verify   
+1. Extract the hook files from the tar. Verify the user running the git provider can execute the jar file(s).  
 For this example the /opt/verigreen/ folder will be used.  
 Note: The user which is used to run the git provider (Bitbucket Server/Gitblit/GitLab/etc.) must have execute permissions for the hook files.  
     `mkdir /opt/verigreen/2.5.2`  
@@ -40,6 +40,8 @@ Set **collector.address** to the URL of the collector using this format: **http:
     * For Atlassian Bitbucket Server, a sample folder would be: */home/username/bitbucket_home*, or as set  within the *BITBUCKET_HOME* environment variable. The *BITBUCKET_HOME* is configured with the setenv file, located under:  {Bitbucket Server installation folder}/bin/setenv.
     * For Gitblit, the groovy script need be placed under *{Gitblit installation folder}/data/groovy*.
 1. Download the required shell/groovy pre-receive script as per above. 
+1. If needed, set run permissions for the user running the git provider.
+`chmod +x {pre-receive script}`
 1. Configure the pre-receive script by setting:
     * JAVA_HOME="{JAVA_HOME_PATH}"  
     * export VG_HOOK="{Path_to_Verigreen_hook.properties_File}"  
@@ -65,10 +67,12 @@ Set the *oldrev* and *newrev* commit IDs. These can be "fake" IDs, if only testi
 `export newrev=2`  
 Set the protected branch name:  
 `export protectedBranch=refs/heads/master`  
+Now, run a test:  
 `$JAVA_HOME/bin/java -jat $VG_HOME/git-hook.jar MyRepo $oldrev $newrev $protectedBranch`  
 If all is OK, the hook will connect to the Verigreen collector and will fail to find the commit (as we didn't use a real one). If real commit IDs are used (taken from the repository branch logs), Verigreen will attempt to verify it.   
-* In case the hook fails on collector.addrees issues:
-    1. Verify the Verigreen collector is up and responding.
-    1. Verify the value within the hook.properties is correct.
-    1. Verify the VG_HOME parameter is set correctly, pointing to the folder holding the hook.properties file.
+
+In case the hook fails on collector.addrees issues:  
+    1. Verify the Verigreen collector is up and responding.  
+    1. Verify the value within the hook.properties is correct.  
+    1. Verify the VG_HOME parameter is set correctly, pointing to the folder holding the hook.properties file.  
     1. Finally, if all else fail, place the hook.properties file in the same folder as Verigreen's git-hook.jar file, and set VG_HOME to this folder.  
