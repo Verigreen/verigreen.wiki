@@ -2,9 +2,9 @@
 - **`jenkins.url`** - Endpoint where Verigreen will find the Jenkins master.  
 This need be the same value as the *Jenkins URL* parameter in Jenkins (Manage Jenkins > Configure System).  
 Format: `http[s]://<domain>:<port>/<path>`  
-- **`jenkins.user`** - The username of the user that Verigreen will use for authentication when triggering jobs/verifications.  
-- **`jenkins.password`** - The password or token of the user that Verigreen will use for authentication when triggering jobs/verifications. Using a token instead of cleartext password is highly recommended.   
-- **`jenkins.jobName`** - The name of the job that you want to trigger for running verifications on your project's code. For instance, if a Continuous Integration pipeline setup with Jenkins is in place, you may trigger a job that runs the A full or partial CI with the required build and test suites.  
+- **`jenkins.user`** - The username in Jenkins that Verigreen uses for authentication when triggering jobs/verifications.  
+- **`jenkins.password`** - The password or token for the user that Verigreen uses for authentication when triggering jobs/builds. Using a token instead of cleartext password is highly recommended.   
+- **`jenkins.jobName`** - The name of the Jenkins job Verigreen uses to verify commits. For instance, if a Continuous Integration pipeline setup with Jenkins is in place, the verification may be comprised of a full or partial CI with the required compilation, packaging and test suites.  
 - **`jenkins.branchParamName`** - The name of the string parameter configured within the verification Jenkins job. This parameter holds the temporary branch Verigreen creates. The Verification job will run on this temporary branch.  
 - **`jenkins.timeoutInSeconds`** - Number of seconds to wait before the system sets the status of a build as TIME_OUT.   
 
@@ -24,11 +24,12 @@ For example: `refs/heads/master,refs/heads/verigreen`
 Verigreen does not support SMTP authentication at this time.   
 
 ## CacheCleanerJob and BranchCleanerJob configuration
-- **`daysThreashold`** - CacheCleanerJob/BranchCleanerJob[Sonino, Barak]  The number of days to keep the commit history.  Any temporary branches for unsuccessful commits will also be deleted once this value is reached.
+- **`daysThreashold`** - CacheCleanerJob/BranchCleanerJob -  The number of days to keep the commit history.  Any temporary branches for unsuccessful commits will also be deleted once this value is reached.
 Note: A successful process ends with the deletion of the temp branch
 
 ## JobScheduler configuration
-- **`repeatHourlyForever`** - JobScheduler - How many hours will pass before checking the (above) threshold again, for example if threshold=3 and RHF=5, then every 5 hours the delete temp branches job will run and will check from that point 3 days before – everything that is older than 3 days will be deleted.
+- **`repeatHourlyForever`** - JobScheduler - The number of hours before the Verigreen wakes up to to clear its old cache items and remove unneeded temporary branches, according to above threshold.  
+For example, if *daysThreashold*=3 and *repeatHourlyForever*=5, then every 5 hours the delete temp branches job will run and will check from that point 3 days before – everything that is older than 3 days will be deleted.  
 - **`repeatSecondlyForever`** - JobScheduler - The number of seconds after which Verigreen wakes up to process any  undone items in the commit item list.  
 The recommended value for this parameter is **10**. Do not increase it unless there are over 15 commits being processed at the same time on a regular basis. Only increase this value if the *timeout.counter* is already very high (>10) but Verigreen still sets the Trigger_Failed status for commits items.
 ## Timeout counter for Jenkins trigger
