@@ -14,4 +14,4 @@ There are several options to deploy Verigreen:
 * Directly compile and run via Maven and Jetty. Please see [this](https://github.com/Verigreen/verigreen/wiki/Maven-Build-and-Deployment) Wiki page.  
 
 ## Verigreen Hook Deployment  
-Please follow [this]() page to deploy the Verigreen git hook.
+Please follow [this](https://github.com/Verigreen/verigreen/wiki/Verigreen-Hook-Deployment) page to deploy the Verigreen git hook.
