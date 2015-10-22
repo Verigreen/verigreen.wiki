@@ -22,7 +22,7 @@ Although this guide targets LINUX-based systems, it can be easily adapted for Wi
 `git clone ssh://git@MyGitHost:port/MyRepo.git`  
 1.  Download the Verigreen configuration file, *config.properties*.  
 `wget https://raw.githubusercontent.com/Verigreen/verigreen/master/verigreen-collector-webapp/resources/config.properties`  
-1. Configure the parameters within the config.properties file using [this guide](). **TODO**  
+1. Configure the parameters within the config.properties file using [this guide](https://github.com/Verigreen/verigreen/wiki/Verigreen-Collector-Required-Settings).   
 1. Modify the *setenv.sh* (setenv.bat on windows) file, and add the environment variable *VG_HOME*. This variable value need be the path to the folder holding the Verigreen *config.properties* file, as set above.  
 `echo 'export VG_HOME=/opt/verigreen/config' > /opt/tomcat7/apache-tomcat-7.0.64/bin.setenv.sh`  
     Note: In case the file was newly created, verify it is owned by the correct user and is set with run permissions.  
