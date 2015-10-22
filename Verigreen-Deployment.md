@@ -12,5 +12,6 @@ There are several options to deploy Verigreen:
 * Deploy the Verigreen WAR over a web server. Tomcat 7 is supported by Verigreen.  
     The guide for deploying Verigeen over Tomcat 7 is [here](https://github.com/Verigreen/verigreen/wiki/Deploy-Verigreen-over-the-Tomcat-7-Web-Server).  
 * Directly compile and run via Maven and Jetty. Please see [this](https://github.com/Verigreen/verigreen/wiki/Maven-Build-and-Deployment) Wiki page.  
-## Verigreen Hook Deployment
-Please follow [this] page to deploy the Verigreen git hook.
+
+## Verigreen Hook Deployment  
+Please follow [this]() page to deploy the Verigreen git hook.
