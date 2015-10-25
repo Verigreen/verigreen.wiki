@@ -59,10 +59,10 @@ Set permissions for the script
 `RESTART_OPT="--restart=always"`  
 
 ## Troubleshooting  
-The Verigreen log files in available within the container, and can be viewed in one of two ways:  
+The Verigreen log files are available within the container, and can be viewed in one of two ways:  
 1. Use the docker logs command:  
 `docker logs $VG_NAME`  
-VG_NAME is set above, and is the name of the container that was spinned up off the verigreen/vg-collector image.  
+VG_NAME is set above, and is the name of the container that was spun off the verigreen/vg-collector image.  
 2. Log into the container, and view the log  
 `docker exec -ti $VG_NAME bash`  
 `less /app/logs/verigreen.log`  
