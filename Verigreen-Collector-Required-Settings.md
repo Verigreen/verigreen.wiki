@@ -1,6 +1,6 @@
 # Verigreen Collector Required Settings    
 The following parameters must be set in order for the Verigreen collector to work.  
-[This page](https://github.com/Verigreen/verigreen/wiki/Verigreen-config.properties-explanations) contains the full description for all of Verigreen's parameters.  
+[This page](https://github.com/Verigreen/verigreen/wiki/Verigreen-config.properties-explanations) contains a full description for all of Verigreen's parameters.  
 ##  
 1. Jenkins Settings:  
     * jenkins.url  
