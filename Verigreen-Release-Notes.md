@@ -1,3 +1,19 @@
+# V2.5.5
+### Release Date: November 5, 2015
+In this release we focused on defects from version 2.5.3.
+## New Features
+
+## Change Requests
+
+## Bug Fixes 
+* Fix for defect [#79](https://github.com/Verigreen/verigreen/issues/79) - Commit set to Running after it was set to PBC.
+* Fix for processes that are getting stuck on passed status due to infinite loope.
+* Retrieving job details at start up – counter is not incremented.
+* Retrieving job details at start up – wrong job name.
+
+
+##########################################################################################
+
 # V2.5.3
 ### Release Date: October 20 2015
 This release we focused on adding the Queue Manager feature, some change requests, and a defect fixed.
