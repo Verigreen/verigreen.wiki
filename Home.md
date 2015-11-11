@@ -1,6 +1,6 @@
-# Welcome to the Verigreen wiki!
+### ## # # # Welcome to the Verigreen wiki!
 
-Verigreen is a lightweight, server side solution for verification of git commits. It is a gated check-in process which will not allow any failed commit to arrive into an integration/release/any protected branch. This will keep your branches green at all times and will deny failures to replicate into the rest of the development team. This, along with a clever optimization algorithm for working with your CI system, makes it an ideal solution for teams to adopt and brings quality to a much higher level.
+### ## # # Verigreen is a lightweight, server side solution for verification of git commits. It is a gated check-in process which will not allow any failed commit to arrive into an integration/release/any protected branch. This will keep your branches green at all times and will deny failures to replicate into the rest of the development team. This, along with a clever optimization algorithm for working with your CI system, makes it an ideal solution for teams to adopt and brings quality to a much higher level.
 
 # The Problem
 As a developer submits his code upstream, it usually triggers on some sort of CI process (at least, it should...). It can be followed by a CD process or any other related processes which eventually reflects the changes made by the developer to the internal/external customers, be it QA teams, other development teams or even real customers, when it comes to SaaS services.
@@ -29,7 +29,7 @@ When a developer pushes code to a repository in which Verigreen was enabled on, 
 1. The developer pushes his/her changes to a remote repository  
 2. The pre-receive hook is triggering Verigreen   
 3. Verigreen checks if the commit coming in is targeted to a "protected" branch (by "protected" we mean that a verification process is needed before the commit is approved to be merged)  
-4. if the commit is not targeted to a protected branch, the commit is being merged in as usual  
+4. if the commit is n### ## # ot targeted to a protected branch, the commit is being merged in as usual  
 5. Otherwise, Verigreen is diverting the commit to a temporary side branch and runs a verification process from this branch  
 6. Verigreen reports the diversion to the git client which initiated the push. It reports the push as failed but that is a must due to the way Git is designed  
 7. If the verification process returns a "success" result, the commit is being merged in, the temporary branch is being discarded (deleted) and the process ends. If not, the change is rejected and stays on the temporary branch  
