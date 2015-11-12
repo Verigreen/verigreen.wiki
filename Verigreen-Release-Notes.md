@@ -22,7 +22,7 @@ This release we focused on adding the Queue Manager feature, some change request
  - Limited the number of concurrent builds, which:
     * Removing unnecessary stress from Jenkins.
     * Save executors in Jenkins
-    * Not processing un-relevant commits in case of network pr​oblems, code freeze, etc.
+    * Skip processing irrelevant commits in case of network pr​oblems, code freeze, etc.
 
 ## Change Requests
 * Adding a relevant link to FAQ page to the email notification in case of an error.
