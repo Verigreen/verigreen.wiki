@@ -16,11 +16,9 @@ The git user Verigreen is utilizing must have Write permissions to the required 
     * For HTTP(S) authentication, please see below, use use Git's [Credentials Helper](https://www.kernel.org/pub/software/scm/git/docs/v1.7.9/gitcredentials.html)  
 1. Download the Verigreen docker image.  
 `docker pull verigreen/vg-collector`  
-1. Create the folders to hold the required data. Three folders are needed:  
-* The *config* folder, which holds the configuration files
-* The *cacheloader* folder, which holds the Verigreen UI cache data  
-For example, for a project named "MyProject" and a git repository named "MyRepo":  
-`mkdir -p /opt/verigreen/MyProject/config/cacheloader`  
+1. Create the folders to hold the required data. Two folders are needed:  
+* The *config* folder, which holds the configuration files.
+* The git repository folder.  
 1. Download the *config.properties* file:  
 `cd /opt/verigreen/MyProject/config`  
 `wget https://raw.githubusercontent.com/Verigreen/verigreen/master/verigreen-collector-webapp/resources/config.properties`  
