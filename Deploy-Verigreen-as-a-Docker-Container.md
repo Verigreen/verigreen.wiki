@@ -17,8 +17,8 @@ The git user Verigreen is utilizing must have Write permissions to the required 
 1. Download the Verigreen docker image.  
 `docker pull verigreen/vg-collector`  
 1. Create the folders to hold the required data. Two folders are needed:  
-* The *config* folder, which holds the configuration files.
-* The git repository folder.  
++ The *config* folder, which holds the configuration files.
++ The git repository folder.  
 1. Download the *config.properties* file:  
 `cd /opt/verigreen/MyProject/config`  
 `wget https://raw.githubusercontent.com/Verigreen/verigreen/master/verigreen-collector-webapp/resources/config.properties`  
