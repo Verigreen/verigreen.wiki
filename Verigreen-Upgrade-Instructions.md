@@ -15,25 +15,25 @@ d.	Rename vg252 to the original folder name in step __1c__, above.
 
 ###On the Verigreen (Ubuntu) machine:  
 1.	Add the following lines to the Verigreen's __config.properties__ file. Recommended location is after the line starting with "_ job.retry.counter_" (without quotes): 
-    ``#Queue Manager:``
-    ``#The maximum number of commits Verigreen will run verification for at the same time.``
-    ``#Set this to no more than the number of concurrent verification builds that Jenkins can run simultaneously.``
-    ``number.commits=5``
+    ``#Queue Manager:``  
+    ``#The maximum number of commits Verigreen will run verification for at the same time.``  
+    ``#Set this to no more than the number of concurrent verification builds that Jenkins can run simultaneously.``  
+    ``number.commits=5``  
 1. Add the following lines at the end of the Verigreen's __config.properties__ file.
-    ``# FAQ Page Configuration
-    ``#Enable offline FAQ page``
-    ``#In case the Internet connection is limited or restricted this parameter should be set to true in order to have access to the FAQ page``
-    ``#If there are no restrictions this parameter should be set to false, the FAQ page being accessed directly on the github page``
-    ``#Set to true and provide below offline URLs and files as needed.``
-    ``faq.offline.git=faqpage.html#q-i-got-a-git_failure-status-what-does-it-mean``
-    ``faq.offline.timeout=faqpage.html#q-i-got-a-time_out-status-what-does-it-mean``
-    ``#These properties should not be changed``
-    ``faq.online.git=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-git_failure-status-what-does-it-mean``
-    ``faq.online.trigger=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-trigger_failed-status-what-does-it-mean``
-    ``faq.online.timeout=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-time_out-status-what-does-it-mean``
-    ``faq.offline.git=faqpage.html#q-i-got-a-git_failure-status-what-does-it-mean``
-    ``faq.offline.trigger=faqpage.html#q-i-got-a-trigger_failed-status-what-does-it-mean``
-    ``faq.offline.timeout=faqpage.html#q-i-got-a-time_out-status-what-does-it-mean``
+    ``# FAQ Page Configuration``  
+    ``#Enable offline FAQ page``  
+    ``#In case the Internet connection is limited or restricted this parameter should be set to true in order to have access to the FAQ page``   
+    ``#If there are no restrictions this parameter should be set to false, the FAQ page being accessed directly on the github page``  
+    ``#Set to true and provide below offline URLs and files as needed.``  
+    ``faq.offline.git=faqpage.html#q-i-got-a-git_failure-status-what-does-it-mean``  
+    ``faq.offline.timeout=faqpage.html#q-i-got-a-time_out-status-what-does-it-mean``  
+    ``#These properties should not be changed``  
+    ``faq.online.git=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-git_failure-status-what-does-it-mean``  
+    ``faq.online.trigger=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-trigger_failed-status-what-does-it-mean``  
+    ``faq.online.timeout=https://github.com/Verigreen/verigreen/wiki/Verigreen-FAQ#q-i-got-a-time_out-status-what-does-it-mean``  
+    ``faq.offline.git=faqpage.html#q-i-got-a-git_failure-status-what-does-it-mean``  
+    ``faq.offline.trigger=faqpage.html#q-i-got-a-trigger_failed-status-what-does-it-mean``  
+    ``faq.offline.timeout=faqpage.html#q-i-got-a-time_out-status-what-does-it-mean``  
 
 
 ## Version 2.5.2
