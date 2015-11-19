@@ -14,7 +14,8 @@ c.	Rename old folder (add "_252", for example).
 d.	Rename vg252 to the original folder name in step __1c__, above.  
 
 ###On the Verigreen (Ubuntu) machine:  
-1.	Add the following lines to the Verigreen's __config.properties__ file. Recommended location is after the line starting with "_ job.retry.counter_" (without quotes): 
+1.	Add the following lines to the Verigreen's __config.properties__ file. Recommended location is after the line starting with "_ job.retry.counter_" (without quotes):   
+
     ``#Queue Manager:``  
     ``#The maximum number of commits Verigreen will run verification for at the same time.``  
     ``#Set this to no more than the number of concurrent verification builds that Jenkins can run simultaneously.``  
