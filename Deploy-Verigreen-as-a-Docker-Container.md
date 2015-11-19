@@ -16,9 +16,9 @@ The git user Verigreen is utilizing must have Write permissions to the required 
     * For HTTP(S) authentication, please see below, use use Git's [Credentials Helper](https://www.kernel.org/pub/software/scm/git/docs/v1.7.9/gitcredentials.html)  
 1. Download the Verigreen docker image.  
 `docker pull verigreen/vg-collector`  
-1. Create the folders to hold the required data. Two folders are needed:  
-+ The *config* folder, which holds the configuration files.
-+ The git repository folder.  
+1. Create the folders to hold the required data. Two folders are needed:    
++ The *config* folder, which holds the configuration files.  
++ The git repository folder.   
 1. Download the *config.properties* file:  
 `cd /opt/verigreen/MyProject/config`  
 `wget https://raw.githubusercontent.com/Verigreen/verigreen/master/verigreen-collector-webapp/resources/config.properties`  
@@ -38,9 +38,8 @@ For the BASH shell:
 `export VG_NAME=Verigreen`  
 `export CONFIG_DIR=/opt/verigreen/MyProject/config`  
 `export REPO_DIR=/opt/verigreen/MyProject/MyRepo`  
-`export CACHE_DIR=/opt/verigreen/MyProject/config/cacheloader`  
-`/usr/bin/docker run -d --hostname="$VG_NAME" --name="$VG_NAME" -v $SSH_DIR:/ssh -v $CONFIG_DIR:/vg -v $REPO_DIR:/repo -v $CACHE_DIR:/app/cacheloader -p $PORT:8080 verigreen/vg-collector
-`  
+`/usr/bin/docker run -d --hostname="$VG_NAME" --name="$VG_NAME" -v $SSH_DIR:/ssh -v $CONFIG_DIR:/vg -v $REPO_DIR:/repo -p $PORT:8080 verigreen/vg-collector`  
+Note: the Verigreen cache folder, holding its processed commit history is located within the config folder as of version 2.5.5. 
 
 ## Verigreen Service Setup  
 It is highly recommended to set up Verigreen as a service. A daemon script for Verigreen is provided as part of our source-code. 
