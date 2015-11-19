@@ -1,6 +1,7 @@
 # V2.5.5
 ### Release Date: November 5, 2015
 In this release we focused on defects from version 2.5.3.
+Please upgrade via the [Verigreen Upgrade Instruction](https://github.com/Verigreen/verigreen/wiki/Verigreen-Upgrade-Instructions) wiki page.
 ## New Features
 
 ## Change Requests
