@@ -3,9 +3,12 @@
 ## Version 2.5.5
 Please follow below steps to upgrade Verigreen from version 2.5.2 to 2.5.5.  
 If upgrading from version 2.0.1, please perform the required steps for upgrading to version 2.5.2 first.  
-
+1.	Get the latest Verigreen docker image:  
+        ``docker pull verigreen/vg-collector``  
+1.	Restart Verigreen – not while verifications are running!  
+        ``service verigreen restart``  
 **Note**: In this version, the cache folder was moved within the Verigreen Collector's configuration folder - the folder holding the config.properties file.  
-When upgrading to this version, please:
+When upgrading to this version, please:  
 1. Move the existing cache folder into the configuration folder. Rename the folder, if needed, to "cacheloader" (without quotes, in lowercase).  
 1. Remove the cachefolder related text from the Verigreen's service script, or simply [download an update](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/service-script/verigreen).  
 
@@ -58,12 +61,6 @@ a.	Create a new folder vg252, extract all archived files from above archive.
 b.	Copy the __hook.properties__ file from current hook folder to new folder, vg252.  
 c.	Rename old folder (add "_201", for example).  
 d.	Rename vg252 to the original folder name in step __1c__, above.  
-
-1.	Get the latest Verigreen docker image:  
-        ``docker pull verigreen/vg-collector``
-
-1.	Restart Verigreen – not while verifications are running!  
-        ``service verigreen restart``
 
 
 ###On the Verigreen (Ubuntu) machine:  
