@@ -67,7 +67,7 @@ d.	Rename vg252 to the original folder name in step __1c__, above.
 1.	Add the following lines to the Verigreen's __config.properties__ file. Recommended location is after the line starting with "_repeatSecondlyForever_" (without quotes):  
 
     ```
-    # Number of cycles before giving up on the Jenkins connection or build(s) status``  
+    # Number of cycles before giving up on the Jenkins connection or build(s) status  
     timeout.counter=6  
     # Number of retries for each Jenkins call  
     job.retry.counter=3  
