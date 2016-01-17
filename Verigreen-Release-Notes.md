@@ -1,3 +1,17 @@
+# V2.5.6
+### Release Date: Januar 17, 2016
+In this release, we focused on defects from version 2.5.5.
+Please upgrade via the [Verigreen Upgrade Instruction](https://github.com/Verigreen/verigreen/wiki/Verigreen-Upgrade-Instructions) wiki page.
+## New Features
+
+## Change Requests
+
+## Bug Fixes 
+* Fixing util service script - removing CACHE_DIR, it is being supported by the application. [#86](https://github.com/Verigreen/verigreen/pull/86)
+* Fix for EPOCH end time in history.json file [#89](https://github.com/Verigreen/verigreen/issues/89)
+* Fix for Jenkins API - Check if job is still building before returning the status [#91](https://github.com/Verigreen/verigreen/issues/91)
+
+##########################################################################################
 # V2.5.5
 ### Release Date: November 5, 2015
 In this release we focused on defects from version 2.5.3.
