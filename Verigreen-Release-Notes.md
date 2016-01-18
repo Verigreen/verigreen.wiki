@@ -5,6 +5,7 @@ Please upgrade via the [Verigreen Upgrade Instruction](https://github.com/Verigr
 ## New Features
 
 ## Change Requests
+* Docker image - added support for UTF-8 (locale set to EN)
 
 ## Bug Fixes 
 * Fixing util service script - removing CACHE_DIR, it is being supported by the application. [#86](https://github.com/Verigreen/verigreen/pull/86)
