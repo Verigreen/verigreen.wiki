@@ -13,7 +13,7 @@ Please follow below instructions to deploy the Verigreen hook, and configure it 
 ## Downloadable Hook Files  
 Please download the following files. The Installation section below targets Linux-based systems and contains the commands to download the required files.  
 
-1. The latest hook binaries are [here](https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.2/verigreen-git-hook.tar.gz)  
+1. The latest hook binaries are [here](https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-git-hook.tar.gz)  
 1. Shell scripts are recommended when configuring pre-receive hooks. The Verigreen repository contains the following sample scripts:  
     * A [Linux shell script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.bat).  
     * A [Windows batch script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.sh).  
@@ -26,9 +26,9 @@ Please download the following files. The Installation section below targets Linu
 1. Extract the hook files from the tar. Verify the user running the git provider can execute the jar file(s).  
 For this example the /opt/verigreen/ folder will be used.  
 Note: The user which is used to run the git provider (Bitbucket Server/Gitblit/GitLab/etc.) must have execute permissions for the hook files.  
-    `mkdir /opt/verigreen/2.5.2`  
-    `cd /opt/verigreen/2.5.2`  
-    `wget https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.2/verigreen-git-hook.tar.gz`  
+    `mkdir /opt/verigreen/2.5.6`  
+    `cd /opt/verigreen/2.5.6`  
+    `wget https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-git-hook.tar.gz`  
     `tar -xzf verigreen-git-hook.tar.gz`  
     `chmod 755 .`  
 1. Modify the hook.properties file. The files contains one parameter - the Verigreen collector address.  
@@ -58,7 +58,7 @@ This example is for a Linux-based Gitblit installation, but can be adapted as ne
 The repository name is *MyRepo*, and the protected branch is *refs/heads/master*.  
 `cd /opt/gitblit-1.6.2\data\git\MyRepo.git`  
 Configure VG_HOME for this session:  
-`export VG_HOME=/opt/verigreen/2.5.2`  
+`export VG_HOME=/opt/verigreen/2.5.6`  
 If needed, configure JAVA_HOME as well.  
 `echo $JAVA_HOME`  
 `export JAVA_HOME={path to Java Installation}`  
