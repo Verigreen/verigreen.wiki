@@ -14,7 +14,7 @@ When upgrading to this version, please:
 1.	Download the new hook files: [[Verigreen 2.5.6 Hook tar.gz|https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-git-hook.tar.gz]]
 deploy the new hook.  
 Suggested method:  
-a.	Create a new folder vg255, extract all archived files from above archive.  
+a.	Create a new folder vg256, extract all archived files from above archive.  
 b.	Copy the __hook.properties__ file from current hook folder to new folder, vg256.  
 c.	Rename old folder (add "_252", for example).  
 d.	Rename vg252 to the original folder name in step __1c__, above.  
