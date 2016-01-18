@@ -29,7 +29,7 @@ Although this guide targets LINUX-based systems, it can be easily adapted for Wi
 1. Download and deploy the Verigreen WAR file. Either use Tomcat's manager app, or place the WAR directly under Tomcat's *webapps* folder.  
 This example deploys Verigreen at *http://tomcat7Hostname:port/verigreen/*.
 `cd /opt/tomcat7/apache-tomcat-7.0.64/webapps`  
-`wget https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.2/verigreen-collector.war -O verigreen.war`  
+`wget https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-collector.war -O verigreen.war`  
 1. Restart Tomcat.  
 `service tomcat7 restart`  
 As the web server starts up, it will automatically attempt to deploy the WAR file placed under its *webapps* folder.  Once the server start up, usually within a few seconds, Verigreen would be up and running at *http://tomcat7Hostname:port/verigreen/*  
