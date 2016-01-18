@@ -39,7 +39,7 @@ For the BASH shell:
 `export CONFIG_DIR=/opt/verigreen/MyProject/config`  
 `export REPO_DIR=/opt/verigreen/MyProject/MyRepo`  
 `/usr/bin/docker run -d --hostname="$VG_NAME" --name="$VG_NAME" -v $SSH_DIR:/ssh -v $CONFIG_DIR:/vg -v $REPO_DIR:/repo -p $PORT:8080 verigreen/vg-collector`  
-Note: the Verigreen cache folder, holding its processed commit history is located within the config folder as of version 2.5.5. 
+Note: the Verigreen cache folder, holding its processed commit history is located within the config folder as of version 2.5.6. 
 
 ## Verigreen Service Setup  
 It is highly recommended to set up Verigreen as a service. A daemon script for Verigreen is provided as part of our source-code. 
