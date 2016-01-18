@@ -1,7 +1,7 @@
 # Upgrade Instructions
 
-## Version 2.5.5
-Please follow below steps to upgrade Verigreen from version 2.5.2 to 2.5.5.  
+## Version 2.5.6
+Please follow below steps to upgrade Verigreen from version 2.5.2 to 2.5.6.  
 If upgrading from version 2.0.1, please perform the required steps for upgrading to version 2.5.2 first.  
   
 **Note**: In this version, the cache folder was moved within the Verigreen Collector's configuration folder - the folder holding the config.properties file.  
@@ -11,7 +11,7 @@ When upgrading to this version, please:
 
 
 ###On the Git server:  
-1.	Download the new hook files: [[Verigreen 2.5.5 Hook tar.gz|https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.5/verigreen-git-hook.tar.gz]]
+1.	Download the new hook files: [[Verigreen 2.5.6 Hook tar.gz|https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-git-hook.tar.gz]]
 deploy the new hook.  
 Suggested method:  
 a.	Create a new folder vg255, extract all archived files from above archive.  
