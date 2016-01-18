@@ -15,7 +15,7 @@ When upgrading to this version, please:
 deploy the new hook.  
 Suggested method:  
 a.	Create a new folder vg255, extract all archived files from above archive.  
-b.	Copy the __hook.properties__ file from current hook folder to new folder, vg255.  
+b.	Copy the __hook.properties__ file from current hook folder to new folder, vg256.  
 c.	Rename old folder (add "_252", for example).  
 d.	Rename vg252 to the original folder name in step __1c__, above.  
 
