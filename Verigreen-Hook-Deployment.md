@@ -15,8 +15,8 @@ Please download the following files. The Installation section below targets Linu
 
 1. The latest hook binaries are [here](https://github.com/Verigreen/verigreen/releases/download/verigreen-2.5.6/verigreen-git-hook.tar.gz)  
 1. Shell scripts are recommended when configuring pre-receive hooks. The Verigreen repository contains the following sample scripts:  
-    * A [Linux shell script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.bat).  
-    * A [Windows batch script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.sh).  
+    * A [Linux shell script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.sh).
+    * A [Windows batch script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/generic-shell/sample-hook.bat).  
     The Gitblit git provider is using Groovy, and thus has its own script:  
     * A [groovy script](https://raw.githubusercontent.com/Verigreen/verigreen/master/utils/hooks/gitblit-only/verigreen.groovy) for [Gitblit](http://gitblit.com/).   
 
@@ -44,7 +44,7 @@ Set **collector.address** to the URL of the collector using this format: **http:
 `chmod +x {pre-receive script}`
 1. Configure the pre-receive script by setting:
     * JAVA_HOME="{JAVA_HOME_PATH}"  
-    * export VG_HOOK="{Path_to_Verigreen_hook.properties_File}"  
+    * VG_HOOK="{Path_to_Verigreen_hook.properties_File}"  
     * VG_PATH="{Path_to_Verigreen_git-hook.jar_File}"  
     Note:  
     * All variables must contain *folder names*, not file names.
