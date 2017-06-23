@@ -25,10 +25,10 @@ The git user Verigreen is utilizing must have Write permissions to the required 
 1. Configure the parameters within the *config.properties* file using [this guide](https://github.com/Verigreen/verigreen/wiki/Verigreen-Collector-Required-Settings).  
 1. In the same folder, create a new file named run.yml, as follows:  
 `echo 'repository:' > run.yml`  
-`echo '# please provide the git remote repository url used in git clone (e.g. ssh://<user>@<domain>:<port>/path/to/repo.git)' > run.yml`  
-`echo 'remote_url: "ssh://git@MyGitHost:port/MyRepo.git"' > run.yml`  
+`echo '# please provide the git remote repository url used in git clone (e.g. ssh://<user>@<domain>:<port>/path/to/repo.git)' >> run.yml`  
+`echo 'remote_url: "ssh://git@MyGitHost:port/MyRepo.git"' >> run.yml`  
     Note: If using HTTP(S), please provide the user/password pair on the remote URL as follows:   
-    `echo ' remote_url: "https://user:password@MyGitHost:port/MyRepo.git"' > run.yml`  
+    `echo ' remote_url: "https://user:password@MyGitHost:port/MyRepo.git"' >> run.yml`  
     Usually, different ports are used for each protocol - HTTP, HTTPS or SSH.  
 1. Now, clone the required git repository Verigreen will protect branches in:  
 `cd /opt/verigreen/MyProject`  
